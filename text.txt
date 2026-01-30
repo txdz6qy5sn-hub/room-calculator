@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Room Setup Cost Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa, #e4e9f0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      max-width: 420px;
+      width: 100%;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .item {
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      background: #fafafa;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #0077ff;
+      background: white;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #0077ff;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005fd1;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 12px;
+      text-align: center;
+      color: #777;
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 11px;
+      text-align: center;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Room Setup Cost Calculator</h1>
+    <div class="subtitle">
+      Estimate the cost to furnish a room (IKEA-style pricing)
+    </div>
+
+    <div class="item">
+      <label>🛏 Bed</label>
+      <select id="bed">
+        <option value="0">None</option>
+        <option value="150">Single bed (€150)</option>
+        <option value="250">Double bed (€250)</option>
+      </select>
+    </div>
+
+    <div class="item">
+      <label>🪑 Desk</label>
+      <select id="desk">
+        <option value="0">None</option>
+        <option value="80">Basic desk (€80)</option>
+        <option value="150">Large desk (€150)</option>
+      </select>
+    </div>
+
+    <div class="item">
+      <label>👕 Wardrobe</label>
+      <select id="wardrobe">
+        <option value="0">None</option>
+        <option value="120">Small wardrobe (€120)</option>
+        <option value="220">Large wardrobe (€220)</option>
+      </select>
+    </div>
+
+    <div class="item">
+      <label>💺 Chair</label>
+      <select id="chair">
+        <option value="0">None</option>
+        <option value="40">Basic chair (€40)</option>
+        <option value="90">Office chair (€90)</option>
+      </select>
+    </div>
+
+    <div class="item">
+      <label>✨ Extras</label>
+      <select id="extras">
+        <option value="0">None</option>
+        <option value="50">Lamp & storage (€50)</option>
+        <option value="100">Full extras (€100)</option>
+      </select>
+    </div>
+
+    <button onclick="calculate()">Calculate Total</button>
+
+    <div id="result" class="result"></div>
+
+    <div class="note">
+      Unofficial estimate inspired by common IKEA prices.
+    </div>
+
+    <footer>
+      Built for students & first apartments
+    </footer>
+  </div>
+
+  <script>
+    function calculate() {
+      let total =
+        Number(bed.value) +
+        Number(desk.value) +
+        Number(wardrobe.value) +
+        Number(chair.value) +
+        Number(extras.value);
+
+      document.getElementById("result").innerText =
+        "Estimated total: €" + total;
+    }
+  </script>
+
+</body>
+</html>
